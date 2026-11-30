@@ -1,0 +1,485 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+	
+	\title{The Effects of AI Coding Assistants on Developer Productivity: A Literature Review}
+	
+	\author{\IEEEauthorblockN{Ștefania-Georgiana Istvan}
+		\IEEEauthorblockA{Facultatea de Automatică și Calculatoare\\
+			Universitatea Politehnica Timișoara, România\\
+			stefania.istvan@student.upt.ro}}
+	
+	\maketitle
+	
+	\begin{abstract}
+		Many developers now use AI coding assistants, but the evidence on how they affect
+		productivity is scattered across many studies. This paper looks at four recent
+		sources: a systematic review of 39 studies, a systematic review of 90 studies on
+		AI inside the IDE, a controlled experiment with 24 programmers and a user study
+		with 42 participants. They report faster work (21-45\% in experiments, and about 65\% more
+		requirements completed per minute in one of them) and less time spent searching
+		for code. They also report over-reliance, verification that can take up to 50\%
+		of a developer\textquotesingle s time, and contradictory results on code quality.
+		Few studies follow developers over a long period or look at whole teams, and none
+		of the 39 studies in the first review measured well-being.
+	\end{abstract}
+	
+	\begin{IEEEkeywords}
+		AI coding assistants, large language models, developer productivity, software engineering, literature review
+	\end{IEEEkeywords}
+	
+	\section{Introduction}
+	Developers use AI coding assistants for coding, testing, debugging and
+	documentation \cite{mohamed2026impact}. The assistants run inside the code
+	editor, so they are part of the daily workflow \cite{sergeyuk2026human}. Early
+	studies report that programmers are more productive with them
+	\cite{weber2024significant}. A survey cited in \cite{sergeyuk2026human} found
+	that 76\% of respondents already used AI tools in development or planned to.
+	
+	Still, nobody knows exactly how big the effect is. Research on developer
+	experience is fragmented \cite{sergeyuk2026human}. The existing reviews find that
+	the benefits come with over-reliance and unclear effects on code quality
+	\cite{mohamed2026impact,sergeyuk2026human}. A developer or a team trying to decide
+	whether to adopt an assistant has a hard time reading all this.
+	
+	This paper sums up what four recent studies say about the effect of AI coding
+	assistants on productivity: two systematic reviews and two studies with
+	programmers. Three research questions guide it:
+	
+	\begin{itemize}
+		\item RQ1: What effects on productivity do studies report for AI coding assistants?
+		\item RQ2: What benefits and risks (e.g., over-reliance) does the literature identify?
+		\item RQ3: What research gaps remain?
+	\end{itemize}
+	
+	Section~II gives background on coding assistants and on how productivity is
+	measured. Section~III explains how I found and chose the sources. Section~IV
+	reviews them. Section~V compares them and answers the research questions, and
+	Section~VI closes the paper.
+	
+	\section{Background}
+	AI coding assistants are tools built on large language models (LLMs). They suggest
+	code, answer questions and generate tests. They now run inside the integrated
+	development environment (IDE), so working with them is different from working
+	with older tools \cite{sergeyuk2026human}. Most studies look at GitHub Copilot and
+	ChatGPT. The first review counts 15 studies on ChatGPT and 14 on Copilot
+	\cite{mohamed2026impact}, and 36 of the 90 studies in the second one investigate
+	Copilot \cite{sergeyuk2026human}.
+	
+	The studies describe two ways of working with an assistant. With auto-completion,
+	as in Copilot, the assistant suggests code while the developer types. With chat,
+	as in ChatGPT or the prototype in \cite{ross2023programmer}, the developer asks
+	and the assistant answers. Auto-completion gives short suggestions that interrupt
+	little. Chat is better for longer explanations and for refining an answer step by
+	step \cite{sergeyuk2026human}. The experiment in \cite{weber2024significant}
+	compares the two directly.
+	
+	Productivity has several sides. It is about how fast and how well software gets
+	written, but also about satisfaction, collaboration and mental effort
+	\cite{mohamed2026impact}. That is why many studies use the SPACE framework, with
+	five dimensions: Satisfaction, Performance, Activity, Communication and
+	Efficiency \cite{mohamed2026impact, forsgren2021space}. The systematic review and the experiment
+	\cite{weber2024significant} both organize their measures this way. I use the same
+	dimensions in Section~IV to compare the sources.
+	
+	\section{Review Methodology}
+	This is a short, non-systematic literature review. I ran three exploratory
+	searches on Google Scholar with the queries \textquotedbl AI coding assistants
+	developer productivity systematic review\textquotedbl{} (about 18,200 results),
+	\textquotedbl ai coding assistants productivity\textquotedbl{} (about 71,400
+	results) and \textquotedbl llm assistants on software developer
+	productivity\textquotedbl{} (about 23,500 results). An AI assistant was
+	used to shortlist candidate studies from the results. Every candidate was then
+	checked manually: I searched for its exact title on Google Scholar and verified
+	its venue, year and number of citations. A source was included if it (1) was
+	published or accepted in a peer-reviewed journal or conference, (2) appeared in
+	2023 or later, (3) was written in English, and (4) dealt directly with AI coding
+	assistants and developer productivity. The review did not follow a full
+	systematic protocol such as PRISMA~\cite{moher2010prisma}, so no flow diagram is
+	reported.
+	
+	I picked four sources: two secondary studies
+	\cite{mohamed2026impact,sergeyuk2026human} and two studies with programmers
+	\cite{weber2024significant,ross2023programmer}. All four were published in a
+	peer-reviewed journal or conference, and all four deal directly with AI coding
+	assistants and developer productivity. The two reviews summarize existing
+	research. Of the other two, one measures productivity in a controlled experiment
+	and the other watches how developers use a conversational assistant. Four sources
+	might be a small sample, so the review can miss relevant work (see Section~\ref{sec:limitations}).
+	
+	\section{Review of Existing Work}
+	\subsection{Systematic review of productivity studies}
+	Mohamed et al.\ \cite{mohamed2026impact} ask what the studies look like, which
+	methods and instruments they use, what impact LLM-based assistants have on
+	productivity, and which productivity dimensions the studies cover. They searched
+	six databases (ACM, IEEE Xplore, ScienceDirect, Web of Science, SpringerLink and
+	Scopus) and started with 9,756 records. After removing duplicates, 8,953 were
+	left. Screening titles and abstracts left 228, and reading the full texts left 44,
+	including 5 found by snowballing. A quality check removed 5 more, which leaves 39
+	primary studies. The field is young: 77\% of the studies appeared in 2024 and only
+	four before 2022.
+	
+	Laboratory experiments are the most common strategy (38\%), followed by field
+	studies (23\%), sample studies such as surveys (15\%) and experimental simulations
+	(13\%). Surveys are the most used procedure (82\%), ahead of user experiments
+	(41\%), case studies (31\%) and interviews (26\%). Most studies (59\%) are
+	formative, meaning they explore a new tool, and 41\% are summative. Only 15 of the
+	39 used validated instruments. The most common metric was task completion time
+	(31\%). Six studies measured cognitive load with the NASA-TLX questionnaire, and
+	the results were mixed.
+	
+	The benefits are specific. Nine studies found faster development through
+	self-reports, and six measured shorter task times. Controlled experiments showed
+	efficiency gains between 21\% and 45\%, depending on the task. A case study of a
+	pension-plan project reported that effort fell from 75 to 22 person-days (about
+	71\%). In a ten-week field study with 90 developers, 52\% felt more productive
+	with Copilot. Seven studies found that developers search less online for code, and
+	one study with 24 participants found gains in all five SPACE dimensions for both
+	Copilot and ChatGPT. Assistants also help with boilerplate, test generation and
+	learning. In one survey 75\% of respondents found ChatGPT useful for learning. In
+	a code-translation study 69\% of participants said it improved their learning. In
+	another study 17 of 31 participants (55\%) used it mainly to get initial code.
+	
+	The risks are just as concrete. In one study, professionals using Google Bard
+	showed all three signs of automation complacency. In another, developers spent on
+	average 51.5\% of a coding session interacting with the assistant, which can break
+	their flow. The correctness of generated code ranged from 31.1\% for CodeWhisperer
+	to 65.2\% for ChatGPT. Some teams lost informal conversations because developers
+	asked the chatbot instead of their colleagues.
+	
+	Results on code quality contradict each other. One analysis found an 18\%
+	improvement across six quality metrics for 10 assisted projects compared with 10
+	non-assisted ones. In another study all five teams had fewer defects after
+	adopting Copilot, and three of the five also had fewer code smells. But ChatGPT
+	users in one experiment wrote slightly worse code, a study of 70 companies found a
+	negative correlation between throughput and code quality ($r=-0.45$), and 29\% of
+	Copilot users in a field study raised quality concerns. The authors put the
+	differences down to the scope of the tasks, the context of the study and the
+	metrics used.
+	
+	Not all dimensions get the same attention. Satisfaction appears in 77\% of the
+	studies, performance in 64\% and efficiency in 59\%. Activity (31\%) and
+	communication (26\%) come up less. Of ten studies on communication, seven look at
+	the collaboration between human and assistant, and only three at collaboration
+	between people. No study examined well-being. The authors also describe
+	trade-offs. Quick gains for novices may come with over-reliance and loss of skill,
+	and one questionnaire study found a moderate positive correlation between
+	self-reported productivity and trust. For practitioners they recommend treating
+	generated code as a draft, planning time for validation, tuning how often the
+	assistant makes suggestions, keeping pair programming and code review, and not
+	relying on the acceptance rate of suggestions alone.
+	
+	\subsection{Experiment with programmers}
+	Weber et al.\ \cite{weber2024significant} compared three conditions in a
+	within-subjects design: Visual Studio Code with a browser only (the baseline),
+	with GitHub Copilot as auto-completion, and with a GPT-3 chat panel in the editor.
+	Of 29 participants, 24 were analyzed (mean age 26.8, nine working
+	professionally in software development). Each participant solved three Python
+	tasks, one per condition, with 15 minutes each: text analysis with word
+	statistics, transformation of a CSV file with car production data, and generation
+	of a PDF. The tasks were split into subtasks and started from a given code
+	snippet. A Latin square balanced the order of the conditions. Solutions had
+	between 45 and 135 lines of code.
+	
+	The measures follow SPACE. Satisfaction came from the AttrakDiff questionnaire.
+	Performance came from unit tests (correctness) and the maintainability index.
+	Activity was the number of characters typed per minute and the share of code
+	written by the participant. Communication was the number and size of snippets
+	accepted from the assistants. Efficiency was the number of requirements completed
+	per minute.
+	
+	Both assistants raised the number of requirements completed per minute
+	significantly, by about 65\% according to the authors. Some participants were
+	three times faster than their peers, and one finished a task with auto-completion
+	in about 3.5 minutes. Participants typed more characters per minute, and the
+	share of code they wrote themselves dropped significantly ($p<0.001$). Satisfaction
+	was higher than in the baseline. Auto-completion scored significantly higher on
+	pragmatic quality, hedonic quality and attractiveness, and chat on hedonic quality
+	and attractiveness. The two assistants did not differ significantly. In total, 21
+	participants gave positive feedback on the assistants and 4 on the baseline.
+	
+	Correctness and maintainability did not change significantly. The number of
+	participants who passed all tests was 14 in the baseline, 12 with auto-completion
+	and 13 with chat, and the maintainability index had a median of 73 in every
+	condition (range 61-86). Code written with auto-completion had more comments.
+	The two styles were used differently. With auto-completion, participants accepted
+	on average 12.6 short snippets of about 43 characters. With chat they accepted 5.0
+	longer ones of about 205 characters. Only four participants (auto-completion) and
+	two (chat) still went to the browser for code.
+	
+	The qualitative feedback shows the costs. Five participants struggled to
+	understand code from auto-completion, five found that lines were not generated as
+	expected and two saw clearly wrong code. With chat, six found the switch from
+	editor to chat disruptive and three said the answers held too much information.
+	Some participants admitted they tried less to understand code when it arrived
+	fast, and some experienced users accepted results with little checking.
+	Individuals differed a lot. Six participants produced 40 of the 72 outliers.
+	Experienced users mixed the styles (auto-completion for single lines, chat for
+	whole functions), and one participant with little AI experience mostly relied on
+	their own knowledge. Prior programming experience affected only completion time.
+	The authors warn of overtrust, since participants rated the generated code better
+	than the objective metrics supported. They suggest hybrid tools that switch
+	easily between the two styles and help verify generated code. Among the limitations they
+	discuss are: a young sample, short and guided tasks, and two assistants that used
+	related but different models.
+	
+	\subsection{Developer experience with a conversational assistant}
+	Ross et al.\ \cite{ross2023programmer} built the Programmer\textquotesingle s
+	Assistant, a code editor with a chat panel connected to the Codex model. A proxy
+	server limits the number of calls and formats generated code. The assistant is
+	named Socrates. It answers only when asked, and a fixed prompt with example
+	exchanges gives it a polite and humble tone. Answers with up to ten lines of code
+	appear in the chat, and longer code opens in a popup with a copy button. It never
+	edits the code of the user, which has to be copied from the chat, and it cannot
+	run code. Each request carries the conversation and the selected code, but a limit
+	of 4,096 tokens drops older messages. The \textit{try again} button repeats the
+	request with a higher temperature, and \textit{start over} resets the
+	conversation.
+	
+	The study had 42 employees of a technology company, recruited from 140 applicants
+	(19 software engineers and 12 researchers). Python experience ranged from none for
+	3 participants to over three years for 17. The study was remote and unmoderated,
+	and took about one hour. Each participant did a tutorial with ten interactions and
+	four challenges: two coding tasks (a queue class and a scatter plot from a CSV
+	file), one documentation task and one unit-test task. Data came from surveys
+	before and after the tasks, event logs and transcripts.
+	
+	A participant sent on average 23.0 messages, 6.2 of them with selected code, and
+	66.3\% of the generated code was copied immediately. The authors compare this
+	with the 27\% acceptance rate reported for Copilot. They explain part of the gap
+	by the fact that the assistant answers only on request. Of 910 task-oriented
+	requests, 80.2\% got a correct and complete answer, 9.6\% a wrong one and 4.4\% a
+	correct but incomplete one, and 3.4\% were not understood. The average rating of
+	the experience rose from 3.0 before the tasks to 3.6 after them on a 4-point scale
+	(a large effect, Cohen\textquotesingle s $d=0.92$), and 76.2\% reported a better
+	experience than expected. The perceived value averaged 8.6 out of 10.
+	
+	Participants liked the conversation itself. About 83\% rated follow-up questions
+	as important, 42\% of the requests made sense only with the earlier conversation,
+	and 69\% said the assistant would lose value if it worked like a web search. They
+	saw it as a tool (80.9\%) and rarely as a colleague (14.3\%), yet almost half
+	(47.6\%) thanked or greeted it at least once. It was most useful for small,
+	well-defined tasks such as syntax reminders, quick lookups, explanations and first
+	drafts. Participants thought it could speed up learning a new language or library,
+	and some feared that less experienced developers would rely on it too much.
+	
+	The concerns are specific too. The code could not be run, so users checked answers
+	with their own knowledge, and some accepted wrong or incomplete output.
+	Participants wanted to know where answers came from. They had to rephrase or retry
+	when quality varied, and they doubted the assistant would help with large or
+	existing systems. Selecting code was sometimes confusing, and copying code felt
+	slower than inline suggestions. Fourteen participants used \textit{try again} (63
+	times in total) and five used \textit{start over}. More than 75\% expected more
+	value from a proactive assistant, and 78.6\% wanted more buttons for actions such
+	as explaining or documenting code. The authors propose optional proactive help,
+	information on the source of answers to calibrate trust, and more visible retry
+	and reset functions. The study is exploratory, involves one company and one
+	prototype, and measured attitudes and behavior, not productivity.
+	
+	\subsection{Review of AI in the IDE}
+	Sergeyuk et al.\ \cite{sergeyuk2026human} study what they call Human-AI
+	Experience in the IDE. That means how developers interact with AI in the editor
+	where they write, inspect and test code. They followed the PRISMA guidelines~\cite{moher2010prisma}
+	and searched eight sources (ACM Digital Library, DBLP, IEEE, Web of Science,
+	ScienceDirect, Scopus, SpringerLink and arXiv) in November 2024. Their corpus also
+	contains 35 studies from an earlier survey by the same authors and 30 studies
+	added from expert knowledge. They removed duplicates and out-of-scope papers,
+	applied a quality check on four criteria (reporting, rigor, credibility,
+	relevance) and added 18 papers by backward snowballing. They kept 90 studies
+	published between 2022 and 2024. Most concern professional developers (71
+	studies), and only 19 concern education. Copilot is the most studied tool by far,
+	with 36 of 90 studies, and the authors see a risk that findings from one tool get
+	applied too widely.
+	
+	The 74 studies on impact report productivity gains, especially for experienced
+	users, but the effect depends on context. In one controlled experiment, developers
+	with Copilot implemented an HTTP server in JavaScript up to 55.8\% faster than a
+	control group. Another study found gains of 26-35\% for complex tasks in
+	proprietary code. Gains are smaller for proprietary or highly complex logic, where
+	assistants have little context. Verification has a cost: checking suggestions,
+	refining prompts and reworking generated code can take up to 50\% of a
+	developer\textquotesingle s time. Novices often finish assignments faster and feel
+	less workload, but beginners may trust the output too much and lose sight of basic
+	concepts.
+	
+	Trust is the main topic of the 11 studies on attitude. It rises with relevant
+	suggestions and short explanations, and it falls for production code and complex
+	tasks. Developers accept fewer suggestions when they write tests than when they
+	write production code. Over-reliance means accepting output without checking.
+	Under-reliance means rejecting correct output because its justification is
+	unclear. The review documents both.
+	
+	Twenty-eight studies examine design. The review separates auto-completion, with
+	short inline suggestions, from conversational assistants, which support reasoning
+	and step-by-step refinement. The authors treat the two as complementary, and
+	several studies recommend hybrid tools, which matches the experiment in
+	\cite{weber2024significant}. Seven of the 28 studies are about prompting.
+	Structured prompts with good context give more accurate code, and too much detail
+	can make results worse. Seventeen studies yield three design principles: give the
+	assistant the code of the developer as context (assistants complete more tasks
+	with it), mark uncertain generated code, and keep the user in control. Nineteen
+	studies examine quality. Generated code often looks correct but contains logical
+	flaws, can be harder to read and can be insecure. One study attributes up to 36\%
+	of the vulnerabilities in AI-assisted code to the model.
+	
+	On method, 38 studies are qualitative, 32 experimental and 12 surveys. The
+	experiments had 17-214 participants, and interview studies had a median of 16.
+	The authors coded 250 future-work statements from the studies. The top priorities
+	are productivity studies, auditing AI-generated code and the design of assistance.
+	They ask for larger and longer evaluations and for coverage of the whole software
+	life cycle, since requirements, testing and deployment get little attention.
+	
+	\begin{table*}[t]
+		\caption{Summary of reviewed studies}
+		\label{tab:summary}
+		\centering\small
+		\begin{tabular}{p{0.05\textwidth}p{0.15\textwidth}p{0.2\textwidth}p{0.5\textwidth}}
+			\toprule
+			Ref. & Scope & Method & Main findings \\
+			\midrule
+			\cite{mohamed2026impact} & AI assistants and productivity & Systematic review, 39 studies (9,756 records screened) & Time savings of 21-45\% in experiments; correctness 31.1-65.2\%; contradictory results on code quality; no study on well-being \\
+			\cite{sergeyuk2026human} & AI in the IDE & Systematic review, 90 studies (2022-2024) & Gains of 26-56\% in some studies; verification can take up to 50\% of time; Copilot in 36 studies \\
+			\cite{weber2024significant} & Auto-completion vs.\ chat & Experiment, 24 programmers, 3 conditions & About 65\% more requirements per minute; correctness and maintainability not significantly different \\
+			\cite{ross2023programmer} & Conversational assistant in the IDE & Prototype tested with 42 participants & 80.2\% correct answers; 66.3\% of code copied; experience rating 3.0 before and 3.6 after (4-point scale); trust and verification concerns \\
+			\bottomrule
+		\end{tabular}
+	\end{table*}
+	
+	\begin{table*}[t]
+		\caption{What the sources report for each SPACE dimension}
+		\label{tab:space}
+		\centering\small
+		\begin{tabular}{p{0.11\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}}
+			\toprule
+			Dimension & Mohamed et al.\ \cite{mohamed2026impact} & Sergeyuk et al.\ \cite{sergeyuk2026human} & Weber et al.\ \cite{weber2024significant} & Ross et al.\ \cite{ross2023programmer} \\
+			\midrule
+			Satisfaction & Studied in 77\% of the studies & Trust depends on relevance and explanations & Higher AttrakDiff scores than the baseline & Rating 3.0 before and 3.6 after; value 8.6 out of 10 \\
+			Performance & Correctness 31.1-65.2\%; quality results contradict each other & 19 studies on quality; up to 36\% of vulnerabilities from the model & Correctness and maintainability not significantly different & 80.2\% correct and complete answers \\
+			Activity & Studied in 31\% of the studies & Verification can take up to 50\% of time & Share of human-written code dropped significantly & 23.0 utterances per person; 66.3\% of code copied \\
+			Communication & Studied in 26\%; 3 of 10 about people & Conversational assistants support iterative refinement & Snippets: 12.6 short (auto-completion) vs.\ 5.0 long (chat) & 83\% value follow-up questions \\
+			Efficiency & Gains of 21-45\% in experiments & Up to 55.8\% faster in one experiment & About 65\% more requirements per minute & Not measured \\
+			\bottomrule
+		\end{tabular}
+	\end{table*}
+	
+	\section{Discussion}
+	\subsection{Where the sources agree}
+	On speed, the three sources that measure it point the same way. The systematic review reports
+	time savings of 21-45\% in controlled experiments \cite{mohamed2026impact}, and the
+	experiment measured about 65\% more requirements completed per minute
+	\cite{weber2024significant}. The IDE review reports up to 55.8\% in one
+	experiment and 26-35\% for complex tasks in another, among its 74 studies on
+	impact \cite{sergeyuk2026human}. The user study gives the view of the developers:
+	most answers were correct, and participants rated their experience above their
+	expectations \cite{ross2023programmer}. Table~\ref{tab:space} shows that the
+	sources cover different dimensions. Only the experiment measured all five, and the
+	evidence is strongest for efficiency.
+	
+	They also agree that trust is the main risk. In the experiment, participants rated
+	generated code better than the metrics supported \cite{weber2024significant}. In
+	the user study, some accepted wrong output \cite{ross2023programmer}. The
+	systematic review reports automation complacency \cite{mohamed2026impact}, and the
+	IDE review reports verification effort of up to 50\% of developer time, plus both
+	over-reliance and under-reliance \cite{sergeyuk2026human}. The three sources that
+	compare interaction styles agree that auto-completion and chat suit different
+	needs. Short inline suggestions work for quick edits, and chat works for longer
+	explanations \cite{weber2024significant,sergeyuk2026human,ross2023programmer}.
+	
+	\subsection{Where they differ}
+	Faster work does not mean better code. In the experiment, about as many
+	participants passed all tests with assistants as without \cite{weber2024significant}.
+	The systematic review contains studies with opposite results on quality, from an
+	18\% improvement to a correlation of $-0.45$ between throughput and quality
+	\cite{mohamed2026impact}. The IDE review adds that up to 36\% of the
+	vulnerabilities in assisted code come from the model \cite{sergeyuk2026human}.
+	
+	The sources also differ in scope. The reviews summarize many studies. The
+	experiment used short, guided tasks of 15 minutes with 24 mostly young
+	participants \cite{weber2024significant}, and the user study measured attitudes
+	and behavior, not productivity \cite{ross2023programmer}. The two reviews differ
+	too. The first covers productivity in general, screened 9,756 records and kept 39
+	studies \cite{mohamed2026impact}. The second covers only AI inside the IDE,
+	searched eight sources and kept 90 studies from 2022-2024
+	\cite{sergeyuk2026human}.
+	
+	\subsection{Answers to the research questions}
+	For RQ1, the studies report faster development, shorter task times and less online
+	searching, but no clear effect on correctness
+	\cite{mohamed2026impact,weber2024significant}. For RQ2, the benefits are
+	automation of repetitive work, a starting point for new code and help with
+	learning. The risks are over-reliance, interrupted flow, extra verification and
+	weaker collaboration between colleagues
+	\cite{mohamed2026impact,sergeyuk2026human,ross2023programmer}. For RQ3, the gaps
+	are long-term studies, team-based studies, measures of well-being and of
+	communication between people \cite{mohamed2026impact}, and attention to stages of
+	the life cycle other than writing code \cite{sergeyuk2026human}. Shared measures
+	are missing too. Only 15 of the 39 studies in the first review used validated
+	instruments, and results on cognitive load are mixed because studies measure it in
+	different ways \cite{mohamed2026impact}.
+	
+	\subsection{Implications for practice}
+	The sources suggest using assistants for small, well-defined tasks such as syntax
+	reminders, explanations, boilerplate and first drafts \cite{ross2023programmer},
+	and checking every result. The authors of the systematic review advise treating
+	generated code as a draft, planning time for validation, and not relying on the
+	acceptance rate of suggestions alone, since it can give a superficial picture
+	\cite{mohamed2026impact}. They also recommend keeping pair programming and code
+	review, so colleagues keep sharing knowledge. Teams should measure more than
+	speed, for example satisfaction and collaboration. For tool designers, the sources
+	suggest giving the assistant the code as context, explaining or marking uncertain
+	suggestions, and letting the user stay in control
+	\cite{sergeyuk2026human,ross2023programmer}. The user study adds that answers
+	should show their sources \cite{ross2023programmer}.
+	
+	\subsection{Limitations of this review}
+	\label{sec:limitations}
+	
+	The review has four sources and is not systematic, so it can miss
+	relevant work. For some details, I consulted the openly available
+	preprint versions of the two reviews \cite{mohamed2026impact,sergeyuk2026human},
+	which may differ in certain aspects from their final published versions.
+	The two studies with programmers used tools that have since changed
+	(Copilot and GPT-3 in \cite{weber2024significant}, Codex in
+	\cite{ross2023programmer}), so their numbers describe one moment in a
+	field that changes fast. The authors of the first review add that most
+	of their studies date from 2024, and that laboratory experiments, which
+	have strong internal validity but limited realism, are the most common
+	strategy \cite{mohamed2026impact}.
+	
+	\section{Conclusions}
+	Across the four sources, assistants make developers faster by 21-45\% in
+	experiments and by about 65\% in requirements per minute in one of them, but
+	correctness and code quality do not improve in a consistent way. The cost is
+	verification, which can take up to half of a developer\textquotesingle s time. The
+	risk is trusting the output too much. A team that adopts an assistant should
+	review generated code and measure satisfaction and collaboration next to speed.
+	
+	The evidence is thin where decisions matter most. Most studies are short, focus
+	on Copilot and on writing code, and none of the 39 studies in the first review
+	measured well-being \cite{mohamed2026impact}. Future work needs long-term studies
+	with whole teams, shared instruments, and measures of communication and
+	well-being. A larger review with a systematic protocol could also test whether the
+	agreement among these four sources holds for more studies.
+	
+	\section*{Declaration on the Use of AI}
+	An AI assistant helped prepare this article. The author searched for sources on
+	Google Scholar and checked the venue, year and number of citations of each one.
+	The AI assistant helped decide which candidates were most relevant for the topic
+	chosen by her, generated the LaTeX skeleton, and helped draft the text by
+	suggesting ideas, rewriting and writing parts in a professional tone, and
+	reformatting the whole review. The author compiled the document in LaTeX
+	and checked the main figures against the abstracts of the sources. An AI
+	assistant was also used to cross-check the remaining figures against the full
+	texts. The author remains responsible for the final content.
+	
+	\nocite{*}
+	\bibliographystyle{IEEEtran}
+	\bibliography{references}
+	
+\end{document}
